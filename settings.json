@@ -27,6 +27,7 @@
     "npm:pi-execution-time",
     "npm:pi-rewind",
     "npm:pi-powerline",
+    "npm:pi-vimify",
     "./extensions/session-breadcrumb/index.ts"
   ],
   "theme": "catppuccin-mocha",
@@ -44,7 +45,7 @@
   "quietStartup": true,
   "defaultProjectTrust": "ask",
   "doubleEscapeAction": "tree",
-  "tuiMode": "regular",
+  "tuiMode": "fullscreen",
   "fullscreenScrollbar": "auto",
   "subagents": {
     "decisionModel": true
@@ -54,7 +55,8 @@
     "{\"source\":\"npm:@agnishc/edb-agent-steer\",\"scope\":\"user\"}": "0.21.5",
     "{\"source\":\"npm:pi-powerline\",\"scope\":\"user\"}": "0.11.3",
     "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.1",
-    "{\"source\":\"npm:@diegopetrucci/pi-quiet-tools\",\"scope\":\"user\"}": "0.1.18"
+    "{\"source\":\"npm:@diegopetrucci/pi-quiet-tools\",\"scope\":\"user\"}": "0.1.18",
+    "{\"source\":\"npm:pi-vimify\",\"scope\":\"user\"}": "0.4.0"
   },
   "notices": {
     "cacheMisses": true,

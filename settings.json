@@ -33,8 +33,14 @@
   "theme": "catppuccin-mocha",
   "vimify": {
     "opts": {
-      "insertBorder": { "top": "success", "bottom": "success" },
-      "normalBorder": { "top": "mdLink", "bottom": "mdLink" }
+      "insertBorder": {
+        "top": "success",
+        "bottom": "success"
+      },
+      "normalBorder": {
+        "top": "mdLink",
+        "bottom": "mdLink"
+      }
     },
     "keys": {
       "prompt": {
@@ -44,10 +50,14 @@
           "ctrl+j": "cancel",
           "ctrl+l": null
         },
-        "x": { "ctrl+l": null }
+        "x": {
+          "ctrl+l": null
+        }
       },
       "transcript": {
-        "n": { "ctrl+j": "close" }
+        "n": {
+          "ctrl+j": "close"
+        }
       }
     }
   },
@@ -72,7 +82,7 @@
   },
   "extensionChangelogVersions": {
     "{\"source\":\"git:github.com/elidickinson/pi-claude-bridge\",\"scope\":\"user\"}": "0.13.2",
-    "{\"source\":\"npm:@agnishc/edb-agent-steer\",\"scope\":\"user\"}": "0.21.5",
+    "{\"source\":\"npm:@agnishc/edb-agent-steer\",\"scope\":\"user\"}": "0.21.6",
     "{\"source\":\"npm:pi-powerline\",\"scope\":\"user\"}": "0.11.3",
     "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.1",
     "{\"source\":\"npm:@diegopetrucci/pi-quiet-tools\",\"scope\":\"user\"}": "0.1.18",

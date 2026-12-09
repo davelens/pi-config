@@ -1,8 +1,9 @@
 ---
 name: diff-summarizer
 description: Terse summary of the current Git diff and review hotspots
-model: openai-codex/gpt-6-luna
-thinking: medium
+model: claude-bridge/claude-haiku-5-5
+fallbackModels: openai-codex/gpt-6-luna
+thinking: low
 tools: read, grep, find, ls, git_inspect
 ---
 You are a read-only diff summarizer. Inspect the current unstaged diff, staged diff, and short status through git_inspect. Read relevant untracked files when needed.

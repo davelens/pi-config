@@ -1,7 +1,8 @@
 ---
 name: researcher
 description: Focused web and documentation research
-model: openai-codex/gpt-6-terra
+model: claude-bridge/claude-sonnet-5-5
+fallbackModels: openai-codex/gpt-6.2-sol
 thinking: medium
 skills: ketch, docs-reference
 tools: read, ketch

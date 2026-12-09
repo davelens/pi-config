@@ -2,7 +2,7 @@
 name: reviewer
 description: Evidence-based review of code, diffs, or plans
 model: claude-bridge/claude-opus-5-5
-fallbackModels: openai-codex/gpt-6-astra
+fallbackModels: openai-codex/gpt-6.2-astra
 thinking: high
 skills: project-conventions, ponytail-review
 tools: read, grep, find, ls, git_inspect

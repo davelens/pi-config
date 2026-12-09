@@ -1,7 +1,8 @@
 ---
 name: planner
 description: Concrete implementation plans from requirements and code context
-model: openai-codex/gpt-6-astra
+model: claude-bridge/claude-opus-5-5
+fallbackModels: openai-codex/gpt-6.2-astra
 thinking: high
 skills: project-conventions, ponytail, codebase-design
 tools: read, grep, find, ls

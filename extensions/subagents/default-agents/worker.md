@@ -1,7 +1,8 @@
 ---
 name: worker
 description: Minimal implementation of an approved task
-model: openai-codex/gpt-6-astra
+model: claude-bridge/claude-sonnet-5-5
+fallbackModels: openai-codex/gpt-6.2-sol
 thinking: high
 skills: project-conventions, ponytail, diagnosing-bugs, tdd, docs-reference
 tools: read, grep, find, ls, bash, edit, write

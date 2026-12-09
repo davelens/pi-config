@@ -2,7 +2,7 @@
 name: oracle
 description: Deep second opinion on a risky decision or diagnosis
 model: claude-bridge/claude-opus-5-5
-fallbackModels: openai-codex/gpt-6-astra
+fallbackModels: openai-codex/gpt-6.2-astra
 thinking: xhigh
 skills: project-conventions, ponytail, codebase-design
 tools: read, grep, find, ls

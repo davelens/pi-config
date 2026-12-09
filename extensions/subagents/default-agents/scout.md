@@ -2,6 +2,7 @@
 name: scout
 description: Fast read-only codebase reconnaissance
 model: openai-codex/gpt-6-luna
+fallbackModels: claude-bridge/claude-haiku-5-5
 thinking: low
 tools: read, grep, find, ls
 ---

@@ -3,7 +3,6 @@ auth.json
 typesafe-credentials.json
 typesafe-credentials.json.*.tmp
 cache/
-extensions/guardrails.json
 git/
 intercom/
 mcp-oauth/

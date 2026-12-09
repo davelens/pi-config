@@ -1,0 +1,99 @@
+{
+  "$schema": "https://unpkg.com/@aliou/pi-guardrails@0.19.0/schema.json",
+  "applyBuiltinDefaults": true,
+  "version": "0.19.0",
+  "onboarding": {
+    "completed": true,
+    "completedAt": "2026-07-15T15:04:39.755Z",
+    "version": "0.13.0-20260619"
+  },
+  "features": {
+    "permissionGate": false
+  },
+  "permissionGate": {
+    "requireConfirmation": false,
+    "patterns": [
+      {
+        "pattern": "git push .*(-f\\b|--force(?!-with-lease)|--force-with-lease)",
+        "regex": true,
+        "description": "Git force push (any variant: --force, --force-with-lease, -f)"
+      },
+      {
+        "pattern": "DROP DATABASE",
+        "description": "SQL database drop"
+      },
+      {
+        "pattern": "DROP TABLE",
+        "description": "SQL table drop"
+      }
+    ]
+  },
+  "policies": {
+    "rules": [
+      {
+        "id": "example-secret-env-files",
+        "name": "Secret env files",
+        "description": "Block .env files and variants",
+        "patterns": [
+          {
+            "pattern": ".env"
+          },
+          {
+            "pattern": ".env.*"
+          }
+        ],
+        "allowedPatterns": [
+          {
+            "pattern": ".env.example"
+          },
+          {
+            "pattern": "*.sample.env"
+          }
+        ],
+        "protection": "noAccess",
+        "onlyIfExists": true,
+        "enabled": true
+      },
+      {
+        "id": "example-log-files",
+        "name": "Log files",
+        "description": "Treat log files as read-only",
+        "patterns": [
+          {
+            "pattern": "*.log"
+          },
+          {
+            "pattern": "*.out"
+          }
+        ],
+        "protection": "readOnly",
+        "onlyIfExists": true,
+        "enabled": false
+      },
+      {
+        "id": "example-ssh-keys",
+        "name": "SSH keys",
+        "description": "Block SSH private key files",
+        "patterns": [
+          {
+            "pattern": "*.pem"
+          },
+          {
+            "pattern": "*_rsa"
+          },
+          {
+            "pattern": "*_ed25519"
+          }
+        ],
+        "allowedPatterns": [
+          {
+            "pattern": "*.pub"
+          }
+        ],
+        "protection": "noAccess",
+        "onlyIfExists": true,
+        "enabled": true
+      }
+    ]
+  }
+}

@@ -169,6 +169,37 @@
           }
         }
       ]
+    },
+    "gufo": {
+      "baseUrl": "http://framework-desktop:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "gufo",
+      "compat": {
+        "supportsDeveloperRole": true,
+        "supportsReasoningEffort": true,
+        "supportsStore": false,
+        "maxTokensField": "max_tokens",
+        "thinkingFormat": "openai"
+      },
+      "models": [
+        {
+          "id": "qwen4-35b-a3b-q4",
+          "name": "Qwen 4 35B-A3B (Q4_K_XL, Gufo DFlash2)",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "input": ["text"],
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        }
+      ]
     }
   }
 }

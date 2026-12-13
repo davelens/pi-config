@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -304,6 +304,8 @@ async function runAttempt(agent: AgentConfig, task: string, cwd: string, target:
       return { content: [{ type: "text" as const, text: truncateHead(result.stdout || "(no output)").content }], details: {} };
     },
   });
+  // Pi creates the session directory lazily, but the session lock resolves it now.
+  if (!options.resume) mkdirSync(CHILD_SESSIONS_DIRECTORY, { recursive: true });
   const freshManager = options.resume ? undefined : SessionManager.create(cwd, CHILD_SESSIONS_DIRECTORY);
   const sessionPath = options.resume?.sessionPath ?? freshManager!.getSessionFile()!;
   const releaseSession = acquireSessionLock(REPORTS_DIRECTORY, sessionPath, options.runId);

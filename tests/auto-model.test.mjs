@@ -52,9 +52,9 @@ const models = [big, small];
 
 // Local truth table: only a clear "no" to both questions picks the local model.
 {
-  const pairs = [{ model: big, thinking: "high" }, { model: small, thinking: "off" }, { model: small, thinking: "low" }];
+  const pairs = [{ model: big, thinking: "high" }, { model: small, thinking: "off" }, { model: small, thinking: "high" }];
   const bools = (changes, deep) => ({ changes_files: { type: "bool", probability: changes }, needs_deep_reasoning: { type: "bool", probability: deep } });
-  assert.deepEqual(localTarget(bools(0.1, 0.1), pairs), { model: "fake/small", thinking: "low" });
+  assert.deepEqual(localTarget(bools(0.1, 0.1), pairs), { model: "fake/small", thinking: "high" });
   assert.equal(localTarget(bools(0.5, 0.1), pairs), undefined, "unsure about file changes");
   assert.equal(localTarget(bools(0.1, 0.9), pairs), undefined, "needs deep reasoning");
   assert.equal(localTarget({}, pairs), undefined, "missing answers");
@@ -133,7 +133,7 @@ answer = (ids, context) => { questionIds = Object.keys(context.questions); retur
 local = { changes_files: 0.05, needs_deep_reasoning: 0.1 };
 await prompt("Which files call fetch?");
 assert.deepEqual(questionIds.sort(), ["changes_files", "needs_deep_reasoning", "route"]);
-assert.deepEqual(calls.splice(0), ["model:fake/small", "thinking:low"]);
+assert.deepEqual(calls.splice(0), ["model:fake/small", "thinking:high"]);
 local = { changes_files: 0.9, needs_deep_reasoning: 0.9 };
 
 // Steering and follow-up messages are not routed.

@@ -27,7 +27,8 @@ const LOCAL_QUESTIONS = {
   },
 } as const;
 const LOCAL_MAX_PROBABILITY = 0.3;
-const LOCAL_THINKING: ThinkingLevel = "low";
+// Small local models loop on agentic work without reasoning.
+const LOCAL_THINKING: ThinkingLevel = "high";
 
 // Truth table: a clear "no" to both questions and an online local model means local; anything else uses Jev's route.
 export function localTarget(answers: Record<string, ClassifierAnswer>, candidates: DecisionCandidate[]): DecisionChoice | undefined {

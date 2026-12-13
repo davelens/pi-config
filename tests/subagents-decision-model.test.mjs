@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { piDependency, piRoot } from "./pi-install.mjs";
 
 const repo = resolve(import.meta.dirname, "..");
 const root = mkdtempSync(join(repo, ".subagents-decision-model-test-"));
@@ -14,12 +14,10 @@ process.env.PI_CODING_AGENT_DIR = agentDir;
 process.env.PI_OFFLINE = "1";
 process.env.NODE_DISABLE_COMPILE_CACHE = "1";
 delete process.env.TYPESAFE_API_KEY;
-const globalRoot = execFileSync("npm", ["root", "-g"], { encoding: "utf8" }).trim();
-const piRoot = join(globalRoot, "@earendil-works/pi-coding-agent");
-const { createJiti } = await import(pathToFileURL(join(piRoot, "node_modules/jiti/lib/jiti.mjs")).href);
+const { createJiti } = await import(pathToFileURL(join(piDependency("jiti"), "lib/jiti.mjs")).href);
 const jiti = createJiti(import.meta.url, { alias: {
-  "@earendil-works/pi-ai": join(piRoot, "node_modules/@earendil-works/pi-ai/dist/index.js"),
-  "@earendil-works/pi-tui": join(piRoot, "node_modules/@earendil-works/pi-tui/dist/index.js"),
+  "@earendil-works/pi-ai": join(piDependency("@earendil-works/pi-ai"), "dist/index.js"),
+  "@earendil-works/pi-tui": join(piDependency("@earendil-works/pi-tui"), "dist/index.js"),
 } });
 const { chooseModel, decisionCandidates, readDecisionModel, writeDecisionModel } = await jiti.import(join(repo, "extensions/subagents/decision-model.ts"));
 const realFetch = globalThis.fetch;
@@ -109,7 +107,7 @@ const model = (provider, id, extra = {}) => ({ id, name: id, api: "openai-comple
 let session;
 try {
   const { createAgentSession, DefaultResourceLoader, ModelRegistry, ModelRuntime, SessionManager, SettingsManager } = await import(pathToFileURL(join(piRoot, "dist/index.js")).href);
-  const { createAssistantMessageEventStream } = await import(pathToFileURL(join(piRoot, "node_modules/@earendil-works/pi-ai/dist/index.js")).href);
+  const { createAssistantMessageEventStream } = await import(pathToFileURL(join(piDependency("@earendil-works/pi-ai"), "dist/index.js")).href);
   mkdirSync(agentDir);
   writeFileSync(join(agentDir, "auth.json"), "{}");
   symlinkSync(join(repo, "npm"), join(agentDir, "npm"), "dir");

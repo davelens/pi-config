@@ -1,17 +1,16 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { stripVTControlCharacters } from "node:util";
 import { pathToFileURL } from "node:url";
+import { piRoot } from "./pi-install.mjs";
 
-const globalRoot = execFileSync("npm", ["root", "-g"], { encoding: "utf8" }).trim();
-const requirePi = createRequire(join(globalRoot, "@earendil-works/pi-coding-agent/package.json"));
+const requirePi = createRequire(join(piRoot, "package.json"));
 const { createJiti } = await import(pathToFileURL(requirePi.resolve("jiti")).href);
 const tuiPath = requirePi.resolve("@earendil-works/pi-tui");
 const { visibleWidth } = await import(pathToFileURL(tuiPath).href);
-const piPath = join(globalRoot, "@earendil-works/pi-coding-agent/dist/index.js");
+const piPath = join(piRoot, "dist/index.js");
 const { SessionManager } = await import(pathToFileURL(piPath).href);
 const jiti = createJiti(import.meta.url, { alias: { "@earendil-works/pi-tui": tuiPath, "@earendil-works/pi-coding-agent": piPath } });
 const { SubagentStatus } = await jiti.import(new URL("../extensions/subagents/status.ts", import.meta.url).pathname);

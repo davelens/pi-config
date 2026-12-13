@@ -1,12 +1,10 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { piRoot } from "./pi-install.mjs";
 
 const repo = resolve(import.meta.dirname, "..");
 process.env.PI_CODING_AGENT_DIR = repo;
-const globalRoot = execFileSync("npm", ["root", "-g"], { encoding: "utf8" }).trim();
-const piRoot = join(globalRoot, "@earendil-works/pi-coding-agent");
 const sdkPath = join(piRoot, "dist/index.js");
 const { createBashTool } = await import(pathToFileURL(sdkPath).href);
 const tools = new Map([["bash", createBashTool(repo)]]);

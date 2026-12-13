@@ -2,16 +2,16 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { piDependency, piRoot } from "./pi-install.mjs";
 
 const repo = resolve(import.meta.dirname, "..");
 const root = mkdtempSync(join(repo, ".auto-model-test-"));
 process.on("exit", () => rmSync(root, { recursive: true, force: true }));
 process.env.PI_CODING_AGENT_DIR = root;
-const modules = join(repo, "install/releases", readFileSync(join(repo, "install/current-version"), "utf8").trim(), "node_modules");
-const { createJiti } = await import(pathToFileURL(join(modules, "jiti/lib/jiti.mjs")).href);
+const { createJiti } = await import(pathToFileURL(join(piDependency("jiti"), "lib/jiti.mjs")).href);
 const jiti = createJiti(import.meta.url, { alias: {
-  "@earendil-works/pi-ai": join(modules, "@earendil-works/pi-ai/dist/index.js"),
-  "@earendil-works/pi-coding-agent": join(modules, "@earendil-works/pi-coding-agent/dist/index.js"),
+  "@earendil-works/pi-ai": join(piDependency("@earendil-works/pi-ai"), "dist/index.js"),
+  "@earendil-works/pi-coding-agent": join(piRoot, "dist/index.js"),
 } });
 const { default: autoModel, localTarget, routable } = await jiti.import(join(repo, "extensions/auto-model/index.ts"));
 const { onlineCandidates } = await jiti.import(join(repo, "extensions/subagents/decision-model.ts"));

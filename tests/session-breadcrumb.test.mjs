@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { piDependency } from "./pi-install.mjs";
 import { addSessionToPowerline } from "../extensions/session-breadcrumb/powerline-line.ts";
 
 const visibleWidth = text => [...text].length;
@@ -25,11 +25,7 @@ assert.equal(
 assert.equal(visibleWidth(rendered), visibleWidth(line));
 assert.equal(addSessionToPowerline("plain text", session, visibleWidth, truncateToWidth), "plain text");
 
-const globalRoot = execFileSync("npm", ["root", "-g"], { encoding: "utf8" }).trim();
-const jitiUrl = pathToFileURL(join(
-  globalRoot,
-  "@earendil-works/pi-coding-agent/node_modules/jiti/lib/jiti.mjs",
-));
+const jitiUrl = pathToFileURL(join(piDependency("jiti"), "lib/jiti.mjs"));
 const { createJiti } = await import(jitiUrl.href);
 const tempDir = await mkdtemp(join(tmpdir(), "session-breadcrumb-"));
 const tuiMock = join(tempDir, "pi-tui.mjs");

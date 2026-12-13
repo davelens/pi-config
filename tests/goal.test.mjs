@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { piDependency, piRoot } from "./pi-install.mjs";
 
 const repo = resolve(import.meta.dirname, "..");
 const root = mkdtempSync(join(repo, ".plan-loop-test-"));
@@ -14,18 +15,16 @@ process.env.PI_CODING_AGENT_DIR = agentDir;
 process.env.PI_OFFLINE = "1";
 process.env.NODE_DISABLE_COMPILE_CACHE = "1";
 delete process.env.TYPESAFE_API_KEY;
-const globalRoot = execFileSync("npm", ["root", "-g"], { encoding: "utf8" }).trim();
-const piRoot = join(globalRoot, "@earendil-works/pi-coding-agent");
-const { createJiti } = await import(pathToFileURL(join(piRoot, "node_modules/jiti/lib/jiti.mjs")).href);
+const { createJiti } = await import(pathToFileURL(join(piDependency("jiti"), "lib/jiti.mjs")).href);
 const jiti = createJiti(import.meta.url, { alias: {
-  "@earendil-works/pi-ai": join(piRoot, "node_modules/@earendil-works/pi-ai/dist/index.js"),
-  "@earendil-works/pi-tui": join(piRoot, "node_modules/@earendil-works/pi-tui/dist/index.js"),
+  "@earendil-works/pi-ai": join(piDependency("@earendil-works/pi-ai"), "dist/index.js"),
+  "@earendil-works/pi-tui": join(piDependency("@earendil-works/pi-tui"), "dist/index.js"),
   "@earendil-works/pi-coding-agent": join(piRoot, "dist/index.js"),
-  typebox: join(piRoot, "node_modules/typebox/build/index.mjs"),
+  typebox: join(piDependency("typebox"), "build/index.mjs"),
 } });
 const state = await jiti.import(join(repo, "extensions/goal/state.ts"));
 const { goalWidgetLines } = await jiti.import(join(repo, "extensions/goal/index.ts"));
-const { visibleWidth, setKeybindings } = await import(pathToFileURL(join(piRoot, "node_modules/@earendil-works/pi-tui/dist/index.js")).href);
+const { visibleWidth, setKeybindings } = await import(pathToFileURL(join(piDependency("@earendil-works/pi-tui"), "dist/index.js")).href);
 const { KeybindingsManager } = await import(pathToFileURL(join(piRoot, "dist/core/keybindings.js")).href);
 const realFetch = globalThis.fetch;
 globalThis.fetch = () => { throw new Error("Network access is not allowed in this test"); };
@@ -119,7 +118,7 @@ const fire = (delay) => {
 };
 try {
   const { createAgentSession, DefaultResourceLoader, ModelRegistry, ModelRuntime, SessionManager, SettingsManager } = await import(pathToFileURL(join(piRoot, "dist/index.js")).href);
-  const { createAssistantMessageEventStream } = await import(pathToFileURL(join(piRoot, "node_modules/@earendil-works/pi-ai/dist/index.js")).href);
+  const { createAssistantMessageEventStream } = await import(pathToFileURL(join(piDependency("@earendil-works/pi-ai"), "dist/index.js")).href);
   mkdirSync(agentDir);
   writeFileSync(join(agentDir, "auth.json"), "{}");
   symlinkSync(join(repo, "npm"), join(agentDir, "npm"), "dir");

@@ -34,82 +34,6 @@
           }
         },
         {
-          "id": "ornith-1.0-35b-q4",
-          "name": "Ornith 1.0 35B (Q4_K_M)",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "minimal": null,
-            "low": null,
-            "medium": null,
-            "high": "high",
-            "xhigh": null,
-            "max": null
-          },
-          "input": ["text"],
-          "contextWindow": 131072,
-          "maxTokens": 65536,
-          "compat": {
-            "thinkingFormat": "qwen-chat-template"
-          }
-        },
-        {
-          "id": "ornith-1.0-35b-q5",
-          "name": "Ornith 1.0 35B (Q5_K_M)",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "minimal": null,
-            "low": null,
-            "medium": null,
-            "high": "high",
-            "xhigh": null,
-            "max": null
-          },
-          "input": ["text"],
-          "contextWindow": 131072,
-          "maxTokens": 65536,
-          "compat": {
-            "thinkingFormat": "qwen-chat-template"
-          }
-        },
-        {
-          "id": "qwen3.8-27b-q6",
-          "name": "Qwen 3.8 27B (Q6_K_XL)",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "minimal": null,
-            "low": null,
-            "medium": null,
-            "high": "high",
-            "xhigh": null,
-            "max": null
-          },
-          "input": ["text"],
-          "contextWindow": 131072,
-          "maxTokens": 65536,
-          "compat": {
-            "thinkingFormat": "qwen-chat-template"
-          }
-        },
-        {
-          "id": "qwen3.8-flash-next-iq3",
-          "name": "Qwen 3.8 Flash Next (IQ3_XXS)",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "minimal": null,
-            "low": null,
-            "medium": null,
-            "high": "high",
-            "xhigh": null,
-            "max": null
-          },
-          "input": ["text"],
-          "contextWindow": 131072,
-          "maxTokens": 65536,
-          "compat": {
-            "thinkingFormat": "qwen-chat-template"
-          }
-        },
-        {
           "id": "qwen4-35b-a3b-q8",
           "name": "Qwen 4 35B-A3B (Q8_K_XL)",
           "reasoning": true,
@@ -122,42 +46,6 @@
             "max": null
           },
           "input": ["text"],
-          "contextWindow": 131072,
-          "maxTokens": 65536,
-          "compat": {
-            "thinkingFormat": "chat-template",
-            "chatTemplateKwargs": {
-              "enable_thinking": { "$var": "thinking.enabled" },
-              "reasoning_effort": { "$var": "thinking.effort" }
-            }
-          }
-        }
-      ]
-    },
-    "radiance": {
-      "baseUrl": "http://framework-desktop:8000/v1",
-      "api": "openai-completions",
-      "apiKey": "!sed -n 's/^RADIANCE_API_KEY=//p' ~/Repositories/davelens/radiance/.env",
-      "compat": {
-        "supportsDeveloperRole": true,
-        "supportsReasoningEffort": false,
-        "supportsStore": false,
-        "maxTokensField": "max_tokens"
-      },
-      "models": [
-        {
-          "id": "qwen3.8-27b",
-          "name": "Qwen 3.8 27B (radiance IQ6R)",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "minimal": null,
-            "low": "low",
-            "medium": "medium",
-            "high": "xhigh",
-            "xhigh": null,
-            "max": null
-          },
-          "input": ["text", "image"],
           "contextWindow": 131072,
           "maxTokens": 65536,
           "compat": {

@@ -75,12 +75,12 @@
           "name": "Qwen 4 35B-A3B (Q4_K_XL, Gufo DFlash2)",
           "reasoning": true,
           "thinkingLevelMap": {
-            "off": "none",
+            "off": null,
             "minimal": null,
-            "low": "low",
+            "low": null,
             "medium": null,
             "high": "high",
-            "xhigh": "xhigh",
+            "xhigh": null,
             "max": null
           },
           "input": ["text"],

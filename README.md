@@ -49,6 +49,17 @@ Use `/switch-session` to switch between sessions for the current project.
 - `/notify-phone off` — disable phone notifications
 - `/notify-phone` — show the phone notification mode
 
+## Auto model
+
+`extensions/auto-model/` asks TypeSafe Jev to choose the model and thinking level for each prompt, from the same pool as subagent routing (scoped or available models, minus local llama.cpp). Local (`http://`) providers count only for models their server lists at `GET <baseUrl>/models` right now; subagent routing uses the same check. It also drops models whose context window cannot hold the conversation, and text-only models when images are attached. The same Jev request asks two yes/no questions: does the prompt ask for file changes, and does it need deep reasoning (debugging, design, planning)? When both are a clear no (probability below 0.3) and a local model is online, the code picks the local model with low thinking, whatever the route answer says. Otherwise Jev's route answer applies. When Jev answers "defaults", the session goes back to `defaultProvider`/`defaultModel`/`defaultThinkingLevel`. If routing fails, a warning shows and the current model stays. Steering and follow-up messages are not routed.
+
+- `/auto-model on|off` — enable or disable (global, `autoModel` in `settings.json`, default off)
+- `/auto-model` — show the state
+
+The footer status line shows `● auto-model` while it is on: green when routing works, red when the last routing failed. The chosen model and thinking level show in the usual powerline fields.
+
+When it is on, a model you select with `/model` applies until the next prompt. To keep your own choice, turn it off.
+
 ## Condensed view
 
 `extensions/condensed-output/` hides tool rows and thinking from the transcript. Each agent update gets a `[HH:MM]` prefix, and a trailing "Doing X:" sentence is shown in bold as "**Doing X**.". While the agent works, a single spinner line shows `Processing (thinking)` or `Processing (running tools)`; it disappears when the run settles. Only the display changes; the model sees the same messages and tool results.

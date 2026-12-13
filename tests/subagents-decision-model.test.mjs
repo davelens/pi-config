@@ -23,7 +23,11 @@ const jiti = createJiti(import.meta.url, { alias: {
 } });
 const { chooseModel, decisionCandidates, readDecisionModel, writeDecisionModel } = await jiti.import(join(repo, "extensions/subagents/decision-model.ts"));
 const realFetch = globalThis.fetch;
-globalThis.fetch = () => { throw new Error("Network access is not allowed in this test"); };
+// The fake provider is a plain-http "local" server, so routing probes its model list.
+globalThis.fetch = async (url) => {
+  if (String(url) === "http://127.0.0.1:9/v1/models" || String(url) === "http://127.0.0.1:9/models") return Response.json({ data: [{ id: "cheap" }, { id: "smart" }, { id: "spare" }] });
+  throw new Error("Network access is not allowed in this test");
+};
 const model = (provider, id, extra = {}) => ({ id, name: id, api: "openai-completions", provider, baseUrl: "http://127.0.0.1:9", reasoning: false, input: ["text"], cost: { input: 1, output: 2, cacheRead: 0, cacheWrite: 0 }, contextWindow: 128000, maxTokens: 8192, ...extra });
 
 // Settings persistence.

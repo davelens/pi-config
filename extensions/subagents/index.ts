@@ -22,7 +22,7 @@ import { Type, type Static } from "typebox";
 import { agentConfigurationIssues, diagnoseAgentDefinitions, discoverAgents, FORBIDDEN_CHILD_SKILL, resolveAgent, type AgentConfig, type ThinkingLevel } from "./agents.ts";
 import { ensureDefaultAgents } from "./agent-files.ts";
 import { askParent, createContactParentTool, formatQuestions, loadQuestionnaire, ParentQuestionError, type ParentRequest } from "./contact-parent.ts";
-import { chooseModel, DECISION_TIMEOUT_MS, decisionCandidates, readDecisionModel, writeDecisionModel } from "./decision-model.ts";
+import { chooseModel, DECISION_TIMEOUT_MS, decisionCandidates, onlineCandidates, readDecisionModel, writeDecisionModel } from "./decision-model.ts";
 import { buildDoctorReport } from "./doctor-report.ts";
 import { SubagentsDoctor } from "./doctor.ts";
 import { SubagentManager } from "./manager.ts";
@@ -351,7 +351,7 @@ async function routeRun(agent: AgentConfig, task: string, signal: AbortSignal, t
   return chooseModel({
     task,
     agent: { name: agent.name, description: agent.description, tools: agent.tools, model: agent.model, thinking: agent.thinking },
-    candidates: decisionCandidates(ctx.scopedModels ?? [], ctx.modelRegistry.getAvailable()),
+    candidates: await onlineCandidates(decisionCandidates(ctx.scopedModels ?? [], ctx.modelRegistry.getAvailable())),
     classifier,
     classify: (model, context, options) => ctx.modelRegistry.classify(model, context, options),
     signal,

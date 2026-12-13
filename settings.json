@@ -95,5 +95,6 @@
     "compactionCosts": true,
     "reasoningDrops": true
   },
-  "radiusIntroShown": true
+  "radiusIntroShown": true,
+  "autoModel": true
 }

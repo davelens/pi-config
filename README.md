@@ -123,6 +123,10 @@ notification switches follow the loop into each new session.
 - **Lookup:** the first time the agent reads, edits or writes a file that an unread wiki entry owns, the tool result gets one line that points to the entry. For calls inside a `codemode` script, the line goes on the `codemode` result.
 - **Update:** before a run settles, the extension compares git with the state at the start of the run (commits, changed and new files; the user's untouched changes stay out). For each changed file whose doc did not change, and for each new file that no entry owns (outside `spec/`, `test/`, `docs/`, `log/`, `tmp/`, `vendor/`), it adds a visible reminder and continues the run once. Each item is raised once per session.
 
+## Loop guard
+
+`extensions/loop-guard/` stops local models (`http://` providers) from repeating tool calls. In one prompt, a tool call that has the same tool and arguments as 2 of the last 10 calls is blocked, and the model gets a reason to change its approach. An `edit` or `write` resets the count. After 3 blocks in sequence, the run stops. Qwen4 without thinking repeated the same `grep` calls for 100+ turns.
+
 ## Skills
 
 Skills load from the external directory `~/.config/agents/skills/pi`, wired via the `skills` array in `settings.json`.

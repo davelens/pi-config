@@ -467,6 +467,12 @@ export default function planLoop(pi: ExtensionAPI) {
     if (!loop) { c.ui.notify("No goal loop is running", "info"); return; }
     const wait = (reason: string) => c.ui.notify(`Goal loop waiting: ${reason}\n/goal-loop step retries, /goal-loop stop ends the loop`, "warning");
     if (loop.phase === "brief") {
+      // A goal run outside the loop can finish the plan while the loop waits for a brief.
+      if (!openPlans(c.cwd, loop.plan).length) {
+        c.ui.notify(`Goal loop finished: ${loop.plan} is complete`, "info");
+        setLoop(undefined);
+        return;
+      }
       const briefs = planBriefs(c.cwd, loop.plan);
       if (briefs.length !== 1) { wait(`${briefs.length} briefs for ${loop.plan}'s Next slice read 'Not started.'; the loop runs exactly one${briefs.length ? ` (${briefs.join(", ")})` : ""}`); return; }
       await enter(c, { ...loop, phase: "goal", brief: briefs[0] });

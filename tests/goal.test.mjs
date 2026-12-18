@@ -699,6 +699,13 @@ try {
   await session.waitForIdle();
   await settle();
   assert.equal(replaced.length, 1, "a stopped loop opens no session");
+  // A turn that completes the plan while the loop waits for a brief ends the loop instead of waiting forever.
+  script = [{ text: "Did the whole plan.", run: () => writeFileSync(planFile, "# Demo plan\n\nNext: none — complete\n") }];
+  await session.prompt("/goal-loop demo");
+  await until(() => notices.some((notice) => /Goal loop finished: docs\/briefs\/demo-plan\.md is complete/.test(notice)), "the loop to end with its plan");
+  assert.equal(lastLoop(session), undefined);
+  writeFileSync(planFile, "# Demo plan\n\nNext: DEMO-01 — first slice\n");
+  const replacedBefore = replaced.length;
 
   // 18. One slice end to end: brief found, goal done, commit, plan complete.
   writeFileSync(briefFile, "# DEMO-01 goal: first slice\n\n## Outcome\n\nNot started.\n");
@@ -718,8 +725,8 @@ try {
   await until(() => notices.some((notice) => /Goal loop finished after 1 slice: docs\/briefs\/demo-plan\.md is complete/.test(notice)), "the loop to finish");
   assert.deepEqual(failures, []);
   assert.equal(script.length, 0);
-  assert.equal(replaced.length, 3, "one new session for the brief, one for the goal");
-  assert.equal(lastLoop(replaced[2]), undefined, "the brief session left behind no longer carries the loop");
+  assert.equal(replaced.length, replacedBefore + 2, "one new session for the brief, one for the goal");
+  assert.equal(lastLoop(replaced.at(-1)), undefined, "the brief session left behind no longer carries the loop");
   assert.match(contextOf(before), /<skill name=\\"goal-next-slice\\" location=\\"[^"]*extensions\/goal\/skills\/goal-next-slice\/SKILL\.md\\">\\nReferences are relative to [^"]*\\n\\n# Next slice.*?<\/skill>\\n\\ndocs\/briefs\/demo-plan\.md\"/);
   assert.match(contextOf(before + 1), /Pinned goal \(stays active[^"]*docs\/briefs\/demo-01-goal\.md/);
   assert.doesNotMatch(contextOf(before + 1), /next-slice/, "the goal session starts without the brief session's context");

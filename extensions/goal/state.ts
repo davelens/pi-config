@@ -281,9 +281,16 @@ export function openPlans(cwd: string, plan?: string): string[] {
   return planFiles(cwd, plan).filter((file) => planOpen(read(cwd, file)));
 }
 
-/** Briefs no goal has run yet: after next-slice settles, exactly one is the slice to run. */
+/** Briefs no goal has run yet. */
 export function unstartedBriefs(cwd: string): string[] {
   return list(cwd, "-goal.md").filter((file) => briefUnstarted(read(cwd, file)));
+}
+
+/** Briefs `plan` may run next; after next-slice settles, exactly one is the slice to run. A plan with a `Next:` slice takes only the brief titled `# <slice-id> goal`, so other plans' briefs never block it or run in its loop. */
+export function planBriefs(cwd: string, plan: string): string[] {
+  const id = read(cwd, plan).match(/^Next:\s*([^\s—]+)/m)?.[1]?.toLowerCase();
+  const briefs = unstartedBriefs(cwd);
+  return id ? briefs.filter((file) => read(cwd, file).trimStart().toLowerCase().startsWith(`# ${id} goal`)) : briefs;
 }
 
 export function doneBriefs(cwd: string): number {

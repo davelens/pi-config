@@ -7,7 +7,7 @@ import { Type } from "typebox";
 import { isLifecycleEvent, requestLiveRuns, SUBAGENT_LIFECYCLE_EVENT } from "../subagents/lifecycle.ts";
 import {
   activationPrompt, backoffMs, briefRefusal, checkpointPath, checkpointPrompt, classifyFailure, compactionReminder, continuationPrompt, createGoal, describeGoal, describeLoop, doneBriefs, GOAL_CONTROL_ENTRY, GOAL_ENTRY,
-  goalView, LOOP_ENTRY, loopMessage, MAX_FAILURES, MAX_IDLE_STOPS, openPlans, parseLoopArgs, planFiles, RecoveryTimer, reconstructGoal, reconstructLoop, skillPrompt, unstartedBriefs,
+  goalView, LOOP_ENTRY, loopMessage, MAX_FAILURES, MAX_IDLE_STOPS, openPlans, parseLoopArgs, planBriefs, planFiles, RecoveryTimer, reconstructGoal, reconstructLoop, skillPrompt,
   validateEvidence, type GoalSnapshot, type GoalView, type LoopSnapshot, type PauseSource,
 } from "./state.ts";
 
@@ -467,8 +467,8 @@ export default function planLoop(pi: ExtensionAPI) {
     if (!loop) { c.ui.notify("No goal loop is running", "info"); return; }
     const wait = (reason: string) => c.ui.notify(`Goal loop waiting: ${reason}\n/goal-loop step retries, /goal-loop stop ends the loop`, "warning");
     if (loop.phase === "brief") {
-      const briefs = unstartedBriefs(c.cwd);
-      if (briefs.length !== 1) { wait(`${briefs.length} briefs read 'Not started.'; the loop runs exactly one${briefs.length ? ` (${briefs.join(", ")})` : ""}`); return; }
+      const briefs = planBriefs(c.cwd, loop.plan);
+      if (briefs.length !== 1) { wait(`${briefs.length} briefs for ${loop.plan}'s Next slice read 'Not started.'; the loop runs exactly one${briefs.length ? ` (${briefs.join(", ")})` : ""}`); return; }
       await enter(c, { ...loop, phase: "goal", brief: briefs[0] });
       return;
     }

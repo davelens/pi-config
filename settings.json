@@ -85,7 +85,7 @@
     "{\"source\":\"npm:@agnishc/edb-agent-steer\",\"scope\":\"user\"}": "0.21.6",
     "{\"source\":\"npm:pi-powerline\",\"scope\":\"user\"}": "0.11.4",
     "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.2",
-    "{\"source\":\"npm:@diegopetrucci/pi-quiet-tools\",\"scope\":\"user\"}": "0.1.18",
+    "{\"source\":\"npm:@diegopetrucci/pi-quiet-tools\",\"scope\":\"user\"}": "0.1.19",
     "{\"source\":\"npm:pi-vimify\",\"scope\":\"user\"}": "0.6.0",
     "{\"source\":\"git:github.com/davelens/pi-vimify\",\"scope\":\"user\"}": "0.6.0"
   },

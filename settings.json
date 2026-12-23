@@ -16,7 +16,7 @@
   ],
   "editorPaddingX": 1,
   "hideThinkingBlock": true,
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "packages": [
     "git:github.com/DietrichGebert/ponytail",
     "git:github.com/elidickinson/pi-claude-bridge",
@@ -81,7 +81,7 @@
     "decisionModel": true
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"git:github.com/elidickinson/pi-claude-bridge\",\"scope\":\"user\"}": "0.13.3",
+    "{\"source\":\"git:github.com/elidickinson/pi-claude-bridge\",\"scope\":\"user\"}": "0.13.4",
     "{\"source\":\"npm:@agnishc/edb-agent-steer\",\"scope\":\"user\"}": "0.21.6",
     "{\"source\":\"npm:pi-powerline\",\"scope\":\"user\"}": "0.11.4",
     "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.2",

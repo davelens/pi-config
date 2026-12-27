@@ -683,9 +683,12 @@ try {
   // No brief appears: the loop waits in the brief session and stops on request.
   session.sessionManager.appendCustomEntry("phone-notify", { mode: "on" });
   let before = streams.length;
-  script = [{ text: "The plan is stale; nothing to slice." }];
+  // The brief session first gets one prompt to repair the plan; only a second miss waits for the user.
+  script = [{ text: "The plan is stale; nothing to slice." }, { text: "Still nothing to slice." }];
   await session.prompt("/goal-loop demo");
   await until(() => notices.some((notice) => /Goal loop waiting: 0 briefs/.test(notice)), "the loop to wait for a brief");
+  assert.equal(script.length, 0, "one repair prompt before waiting");
+  assert.match(contextOf(before + 1), /set `Next:` to the slice your brief runs/);
   assert.equal(replaced.length, 1);
   assert.match(contextOf(before), /<skill name=\\"goal-next-slice\\" location=\\"[^"]*extensions\/goal\/skills\/goal-next-slice\/SKILL\.md\\">\\nReferences are relative to [^"]*\\n\\n# Next slice.*?<\/skill>\\n\\ndocs\/briefs\/demo-plan\.md\"/);
   assert.equal(lastLoop(session).phase, "brief");

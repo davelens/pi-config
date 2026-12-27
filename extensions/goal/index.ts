@@ -43,6 +43,7 @@ export default function planLoop(pi: ExtensionAPI) {
   let dialogs = 0;
   let toolsSinceStop = 0;
   let idleStops = 0;
+  let briefNudged = false;
   let lastError: string | undefined;
   let pendingRecovery: string | undefined;
   let deferredDispatch: string | undefined;
@@ -187,6 +188,7 @@ export default function planLoop(pi: ExtensionAPI) {
     checkpointing = undefined;
     detail = undefined;
     idleStops = 0;
+    briefNudged = false;
     toolsSinceStop = 0;
     children.clear();
     goal = reconstructGoal(c.sessionManager.getBranch(), c.sessionManager.getEntries());
@@ -474,7 +476,14 @@ export default function planLoop(pi: ExtensionAPI) {
         return;
       }
       const briefs = planBriefs(c.cwd, loop.plan);
-      if (briefs.length !== 1) { wait(`${briefs.length} briefs for ${loop.plan}'s Next slice read 'Not started.'; the loop runs exactly one${briefs.length ? ` (${briefs.join(", ")})` : ""}`); return; }
+      if (briefs.length !== 1) {
+        const found = `${briefs.length} briefs for ${loop.plan}'s Next slice read 'Not started.'; the loop runs exactly one${briefs.length ? ` (${briefs.join(", ")})` : ""}`;
+        // An AFK loop has nobody to read the warning, so the brief session gets one chance to repair the plan first.
+        if (briefNudged) { wait(found); return; }
+        briefNudged = true;
+        pi.sendUserMessage(loopMessage(loop, `The goal loop found ${found}. It runs the one brief that reads 'Not started.' and whose title starts with \`# <slice-id> goal\`, where <slice-id> is the ID on ${loop.plan}'s \`Next:\` line. Make exactly one brief match: when you sliced a milestone, set \`Next:\` to the slice your brief runs; when no brief exists, write it. Do not start the goal.`));
+        return;
+      }
       await enter(c, { ...loop, phase: "goal", brief: briefs[0] });
       return;
     }

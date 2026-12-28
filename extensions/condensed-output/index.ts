@@ -122,6 +122,18 @@ export default function condensed(pi: ExtensionAPI) {
     show(ctx, undefined);
   });
 
+  const set = (mode: "on" | "off", ctx: ExtensionContext) => {
+    enabled = mode === "on";
+    pi.appendEntry("condensed-output", { enabled });
+    apply(ctx);
+    ctx.ui.notify(`Condensed output view: ${mode}`, "info");
+  };
+
+  pi.registerShortcut("ctrl+shift+c", {
+    description: "Toggle condensed output",
+    handler: ctx => set(enabled ? "off" : "on", ctx),
+  });
+
   pi.registerCommand("condensed-output", {
     description: "Show only agent updates and one progress line: on, off, or toggle",
     getArgumentCompletions: prefix =>
@@ -132,10 +144,7 @@ export default function condensed(pi: ExtensionAPI) {
         ctx.ui.notify("Usage: /condensed-output [on|off]", "error");
         return;
       }
-      enabled = mode === "on";
-      pi.appendEntry("condensed-output", { enabled });
-      apply(ctx);
-      ctx.ui.notify(`Condensed output view: ${mode}`, "info");
+      set(mode, ctx);
     },
   });
 }

@@ -87,7 +87,7 @@ export default function condensed(pi: ExtensionAPI) {
 
   pi.on("session_start", (_event, ctx) => {
     const branch = ctx.sessionManager.getBranch();
-    const saved = branch.findLast(entry => entry.type === "custom" && entry.customType === "condensed");
+    const saved = branch.findLast(entry => entry.type === "custom" && entry.customType === "condensed-output");
     enabled = saved?.type === "custom" ? (saved.data as { enabled?: boolean })?.enabled !== false : true;
     for (const entry of branch) if (entry.type === "message") remember(entry.message);
     if (ctx.mode === "tui" && !restore) patch();

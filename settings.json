@@ -8,8 +8,8 @@
       }
     }
   },
-  "defaultModel": "claude-opus-5-5",
-  "defaultProvider": "claude-bridge",
+  "defaultModel": "gpt-6.3-astra",
+  "defaultProvider": "openai-codex",
   "defaultThinkingLevel": "high",
   "defaultTools": [
     "+codemode"

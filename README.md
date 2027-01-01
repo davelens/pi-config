@@ -101,7 +101,8 @@ Pi's skill discovery, so they stay off the command list: `/goal-kickoff` and `/g
 Each slice has three phases: the `goal-next-slice` skill writes the brief in a new session, `/goal <brief>` runs it in another new
 session, and `/skill:git-commit` commits it there. Starting the loop is the permission to commit every slice. The loop moves on only
 when a phase is finished: exactly one brief titled with the plan's `Next:` slice reads `Not started.` (any brief, for a plan without
-`Next:`), the goal is done, HEAD has moved and the working tree is clean.
+`Next:`), the goal is done, HEAD has moved and no existing file has uncommitted changes.
+New files that the commit leaves out, staged or untracked, do not stop the loop.
 Otherwise it waits and says why; a brief phase without that one brief first gets one prompt to fix the plan's `Next:` line. A blocked or paused goal continues the loop once `/goal resume` gets it done. Phone and desktop
 notification switches follow the loop into each new session.
 

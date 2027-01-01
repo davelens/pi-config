@@ -713,6 +713,7 @@ try {
   // 18. One slice end to end: brief found, goal done, commit, plan complete.
   writeFileSync(briefFile, "# DEMO-01 goal: first slice\n\n## Outcome\n\nNot started.\n");
   before = streams.length;
+  const ignore = readFileSync(join(root, ".gitignore"), "utf8");
   const finish = () => {
     writeFileSync(briefFile, "# DEMO-01 goal: first slice\n\n## Outcome\n\nDone 2026-11-10: verified.\n");
     writeFileSync(planFile, "# Demo plan\n\nNext: none — complete\n");
@@ -721,10 +722,22 @@ try {
     { text: "Brief ready; the command is on the clipboard." },
     { ...done("Slice verified: focused tests and the full check pass"), run: finish },
     { text: "Slice done." },
-    { text: "Committed.", run: () => { git("add", "-A"); git("commit", "-qm", "slice"); } },
+    { text: "Committed.", run: () => {
+      git("add", "-A");
+      git("commit", "-qm", "slice");
+      writeFileSync(join(root, "docs/untracked.md"), "new\n");
+      writeFileSync(join(root, "docs/staged.md"), "new\n");
+      git("add", "docs/staged.md");
+      writeFileSync(join(root, ".gitignore"), `${ignore}# edited\n`);
+    } },
   ];
   const headBefore = git("rev-parse", "HEAD");
   await session.prompt("/goal-loop demo");
+  // A changed existing file holds the loop; new files, staged or untracked, do not.
+  await until(() => notices.some((notice) => /Goal loop waiting: existing files have uncommitted changes: \.gitignore\n/.test(notice)), "the loop to wait for the changed file");
+  await session.waitForIdle();
+  writeFileSync(join(root, ".gitignore"), ignore);
+  await session.prompt("/goal-loop step");
   await until(() => notices.some((notice) => /Goal loop finished after 1 slice: docs\/briefs\/demo-plan\.md is complete/.test(notice)), "the loop to finish");
   assert.deepEqual(failures, []);
   assert.equal(script.length, 0);
@@ -737,7 +750,7 @@ try {
   assert.equal(lastGoal(session).status, "done");
   assert.equal(lastLoop(session), undefined);
   assert.notEqual(git("rev-parse", "HEAD"), headBefore);
-  assert.equal(git("status", "--porcelain"), "");
+  assert.equal(git("status", "--porcelain"), "A  docs/staged.md\n?? docs/untracked.md");
   assert.match(await noticesAfter("/goal-loop demo"), /Nothing to do: docs\/briefs\/demo-plan\.md has Next: none/);
   assert.deepEqual(pendingDelays(), []);
 

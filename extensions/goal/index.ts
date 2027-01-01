@@ -496,9 +496,12 @@ export default function planLoop(pi: ExtensionAPI) {
         pi.sendUserMessage(loopMessage(loop, "/skill:git-commit Commit this slice as one commit: its brief, its records and its code."), { expandPromptTemplates: true });
         return;
       }
-    } else if (!await committed(c.cwd, loop.head)) {
-      wait("the slice is not committed (HEAD has not moved, or the working tree is not clean)");
-      return;
+    } else {
+      const head = await git(c.cwd, "rev-parse", "HEAD");
+      if (!head || head === loop.head) { wait("the slice is not committed (HEAD has not moved)"); return; }
+      // The commit turn saw new files, staged or untracked, and left them out; only changes to existing files wait for the user.
+      const changed = await git(c.cwd, "diff", "--name-only", "--diff-filter=a", "HEAD");
+      if (changed !== "") { wait(changed ? `existing files have uncommitted changes: ${changed.split("\n").join(", ")}` : "git could not list uncommitted changes"); return; }
     }
     const done = loop.done + 1;
     const end = !openPlans(c.cwd, loop.plan).length ? `${loop.plan} is complete` : loop.max && done >= loop.max ? `--max ${loop.max} reached` : undefined;

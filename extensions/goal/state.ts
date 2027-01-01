@@ -208,7 +208,7 @@ export interface LoopSnapshot {
   plan: string;
   phase: "brief" | "goal" | "commit";
   brief?: string;
-  /** HEAD when the slice started; the slice counts as committed once HEAD moved and the tree is clean. */
+  /** HEAD when the slice started; the slice counts as committed once HEAD moved and no existing file has uncommitted changes. */
   head: string;
   /** Slices finished this run; `--max` counts these. */
   done: number;

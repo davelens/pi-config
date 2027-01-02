@@ -556,7 +556,7 @@ test("default read-only agents are not mutation-capable", () => {
 });
 
 test("builds a concise doctor report", () => {
-  const report = buildDoctorReport({
+  const input = {
     agents: [{ name: "scout", filePath: "/agents/scout.md", model: "parent", tools: ["read"], skills: ["ponytail"], issues: [] }],
     definitionDiagnostics: ["/agents/broken.md: invalid or missing frontmatter"],
     skillDiagnostics: ["Skill collision (winner: /a/SKILL.md; ignored: /b/SKILL.md)"],
@@ -566,8 +566,10 @@ test("builds a concise doctor report", () => {
     agentsDirectory: "/agents",
     reportsDirectory: "/agents/reports",
     activeRuns: 1,
-  });
-
+  };
+  const report = buildDoctorReport({ ...input, enabled: true });
+  assert.match(report, /Subagents: on/);
+  assert.match(buildDoctorReport({ ...input, enabled: false }), /Subagents: off/);
   assert.match(report, /✗ guardrails/);
   assert.match(report, /Syntax error.*guardrails/);
   assert.match(report, /scout.*skills=ponytail/);

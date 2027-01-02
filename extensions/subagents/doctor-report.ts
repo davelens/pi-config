@@ -9,6 +9,7 @@ interface DoctorAgent {
 }
 
 export function buildDoctorReport(input: {
+  enabled: boolean;
   agents: DoctorAgent[];
   definitionDiagnostics: string[];
   skillDiagnostics: string[];
@@ -23,6 +24,7 @@ export function buildDoctorReport(input: {
     "# Subagents doctor",
     "",
     "## Runtime",
+    `- Subagents: ${input.enabled ? "on" : "off"}`,
     `- ${input.guardrailsAvailable ? "✓" : "✗"} guardrails: ${input.guardrailsAvailable ? "available" : "unavailable"}`,
     ...(input.guardrailDiagnostics ?? []).map((diagnostic) => `- ! ${diagnostic}`),
     `- ✓ agents: ${input.agentsDirectory}`,

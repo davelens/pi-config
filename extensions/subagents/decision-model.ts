@@ -64,9 +64,18 @@ export function readDecisionModel(settingsPath: string): boolean {
 }
 
 export function writeDecisionModel(settingsPath: string, enabled: boolean): void {
+  writeSubagentSetting(settingsPath, "decisionModel", enabled);
+}
+
+export function readSubagentsEnabled(settingsPath: string): boolean {
+  const subagents = readSettings(settingsPath).subagents as { enabled?: boolean } | undefined;
+  return subagents?.enabled !== false;
+}
+
+export function writeSubagentSetting(settingsPath: string, key: "enabled" | "decisionModel", enabled: boolean): void {
   const settings = readSettings(settingsPath);
   const subagents = settings.subagents && typeof settings.subagents === "object" && !Array.isArray(settings.subagents) ? settings.subagents as Record<string, unknown> : {};
-  settings.subagents = { ...subagents, decisionModel: enabled };
+  settings.subagents = { ...subagents, [key]: enabled };
   atomicWrite(settingsPath, `${JSON.stringify(settings, null, 2)}\n`);
 }
 

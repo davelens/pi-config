@@ -172,7 +172,7 @@ try {
   const cheap = registry.find("fake", "cheap");
   const smart = registry.find("fake", "smart");
   assert.ok(cheap && smart);
-  ({ session } = await createAgentSession({ cwd: root, agentDir, resourceLoader: loader, settingsManager, modelRuntime: runtime, model: cheap, sessionManager: SessionManager.create(root, root), tools: ["read"] }));
+  ({ session } = await createAgentSession({ cwd: root, agentDir, resourceLoader: loader, settingsManager, modelRuntime: runtime, model: cheap, sessionManager: SessionManager.create(root, root), tools: ["read", "subagent"] }));
   const managed = join(root, ".config/agents/pi");
   writeFileSync(join(managed, "oracle.md"), "---\nname: oracle\ndescription: Test oracle\nmodel: fake/cheap\nfallbackModels: fake/spare\nthinking: low\ntools: read\n---\nAnswer briefly.\n");
   const extension = loader.getExtensions().extensions.find((candidate) => candidate.tools.has("subagent"));
@@ -209,6 +209,19 @@ try {
   assert.match(notices.at(-1), /\/login typesafe/);
   await command.handler("on", ctx);
   assert.equal(readDecisionModel(join(agentDir, "settings.json")), true);
+
+  const toggle = extension.commands.get("subagents");
+  const active = session.getActiveToolNames();
+  assert.ok(active.includes("subagent"));
+  await toggle.handler("off", ctx);
+  assert.deepEqual(session.getActiveToolNames(), active.filter((name) => name !== "subagent"));
+  assert.equal(readDecisionModel(join(agentDir, "settings.json")), true);
+  await assert.rejects(run("Disabled"), /Subagents are off/);
+  session.setActiveToolsByName(active);
+  for (const start of extension.handlers.get("session_start")) await start({ reason: "startup" }, ctx);
+  assert.ok(!session.getActiveToolNames().includes("subagent"));
+  await toggle.handler("on", ctx);
+  assert.deepEqual(new Set(session.getActiveToolNames()), new Set(active));
 
   // Disabled: no key, no network, configured defaults.
   await command.handler("off", ctx);

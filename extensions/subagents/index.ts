@@ -22,7 +22,7 @@ import { Type, type Static } from "typebox";
 import { agentConfigurationIssues, diagnoseAgentDefinitions, discoverAgents, FORBIDDEN_CHILD_SKILL, resolveAgent, type AgentConfig, type ThinkingLevel } from "./agents.ts";
 import { ensureDefaultAgents } from "./agent-files.ts";
 import { askParent, createContactParentTool, formatQuestions, loadQuestionnaire, ParentQuestionError, type ParentRequest } from "./contact-parent.ts";
-import { chooseModel, DECISION_TIMEOUT_MS, decisionCandidates, onlineCandidates, readDecisionModel, writeDecisionModel } from "./decision-model.ts";
+import { chooseModel, DECISION_TIMEOUT_MS, decisionCandidates, onlineCandidates, readDecisionModel, readSubagentsEnabled, writeDecisionModel, writeSubagentSetting } from "./decision-model.ts";
 import { buildDoctorReport } from "./doctor-report.ts";
 import { SubagentsDoctor } from "./doctor.ts";
 import { SubagentManager } from "./manager.ts";
@@ -594,6 +594,7 @@ export default function subagents(pi: ExtensionAPI) {
       const inventory = await runtimeInventory(ctx.cwd, ctx);
       const availableSkills = new Set(inventory.skills.skills.map((skill) => skill.name).filter((skill) => skill !== FORBIDDEN_CHILD_SKILL));
       const report = buildDoctorReport({
+        enabled,
         agents: agents.map((agent) => {
           const issues = [
             ...(agent.invalidTools?.length ? [`unsupported tools: ${agent.invalidTools.join(", ")}`] : []),
@@ -634,9 +635,33 @@ export default function subagents(pi: ExtensionAPI) {
     },
   });
 
+  let enabled = true;
+  function setEnabled(value: boolean) {
+    enabled = value;
+    const tools = pi.getActiveTools();
+    if (tools.includes("subagent") !== enabled) {
+      pi.setActiveTools(enabled ? [...tools, "subagent"] : tools.filter((name) => name !== "subagent"));
+    }
+  }
+
+  pi.on("session_start", () => {
+    if (!readSubagentsEnabled(GLOBAL_SETTINGS)) setEnabled(false);
+  });
+
   pi.registerCommand("subagents", {
-    description: "Browse, create, edit, and rename configured subagents",
-    handler: async (_args: string, ctx: ExtensionCommandContext) => {
+    description: "Manage subagents or turn the tool on/off globally",
+    handler: async (args: string, ctx: ExtensionCommandContext) => {
+      const argument = args.trim().toLowerCase();
+      if (argument) {
+        if (argument !== "on" && argument !== "off") {
+          ctx.ui.notify("Usage: /subagents [on|off]", "error");
+          return;
+        }
+        writeSubagentSetting(GLOBAL_SETTINGS, "enabled", argument === "on");
+        setEnabled(argument === "on");
+        ctx.ui.notify(`Subagents are ${argument} (global)`, "info");
+        return;
+      }
       if (ctx.mode !== "tui") {
         ctx.ui.notify("The subagent manager requires the TUI", "error");
         return;
@@ -672,6 +697,9 @@ export default function subagents(pi: ExtensionAPI) {
     ],
     parameters: subagentSchema,
     async execute(_id, params, signal, onUpdate, ctx) {
+      if (!enabled && (params.action === "run" || params.action === "continue")) {
+        throw new Error("Subagents are off. Use /subagents on to enable them.");
+      }
       const agents = agentsFor(ctx);
 
       if (params.action === "list") {

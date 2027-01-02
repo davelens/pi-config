@@ -82,7 +82,8 @@
   "tuiMode": "fullscreen",
   "fullscreenScrollbar": "auto",
   "subagents": {
-    "decisionModel": true
+    "decisionModel": false,
+    "enabled": false
   },
   "extensionChangelogVersions": {
     "{\"source\":\"git:github.com/elidickinson/pi-claude-bridge\",\"scope\":\"user\"}": "0.13.4",

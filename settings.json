@@ -5,12 +5,15 @@
     "modelOverrides": {
       "claude-bridge/claude-opus-5-5": {
         "reserveTokens": 500000
+      },
+      "claude-bridge/claude-opus-5-6": {
+        "reserveTokens": 500000
       }
     }
   },
   "defaultModel": "gpt-6.3-astra",
   "defaultProvider": "openai-codex",
-  "defaultThinkingLevel": "high",
+  "defaultThinkingLevel": "medium",
   "defaultTools": [
     "+codemode"
   ],
